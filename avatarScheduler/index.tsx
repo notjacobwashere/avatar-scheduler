@@ -277,10 +277,11 @@ const QueueModal = ErrorBoundary.wrap((props: RenderModalProps) => {
 export default definePlugin({
     name: "AvatarScheduler",
     description: "Crop and queue Discord avatars to change at scheduled times.",
-    authors: [{ name: "AvatarScheduler contributors", id: 0n }],
+    authors: [{ name: "notjacobwashere", id: 0n }],
     settingsAboutComponent: ErrorBoundary.wrap(() => <Button onClick={() => openModal(props => <QueueModal {...props} />)}>
         Open avatar queue
     </Button>),
     start,
     stop
 });
+

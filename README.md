@@ -1,6 +1,6 @@
 # AvatarScheduler
 
-AvatarScheduler is a Vencord userplugin for scheduling changes to your main Discord avatar.
+AvatarScheduler is a Vencord userplugin by **notjacobwashere** for scheduling changes to your main Discord avatar.
 
 ## Use
 
@@ -29,3 +29,4 @@ The unsigned Setup EXE supports an installed Windows Discord Desktop Vencord bui
 Setup builds locally. It checks that the checkout preserves the installed custom plugin sources, backs up the affected renderer files, and leaves Vencord settings alone. To undo it, quit Discord and copy the five files from the printed `AvatarScheduler-backup-…` folder back into `%APPDATA%\Vencord\dist`.
 
 For newer Vencord revisions, use the source instructions above and verify the plugin against your client.
+
