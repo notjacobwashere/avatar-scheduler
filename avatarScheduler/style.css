@@ -1,0 +1,331 @@
+.vc-avatar-scheduler {
+    --avatar-panel: var(--background-base-low, var(--background-secondary));
+    --avatar-line: var(--border-subtle, var(--background-modifier-accent));
+    --avatar-muted: var(--text-muted);
+    --avatar-accent: var(--brand-500);
+    --avatar-tint: color-mix(in srgb, var(--avatar-accent) 20%, transparent);
+    padding: 4px 0 12px;
+    color: var(--text-normal);
+}
+
+.vc-avatar-scheduler h3,
+.vc-avatar-scheduler p {
+    margin: 0;
+}
+
+.vc-avatar-scheduler h3 {
+    color: var(--header-primary);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.vc-avatar-scheduler-queue-heading,
+.vc-avatar-calendar-header,
+.vc-avatar-scheduler-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vc-avatar-scheduler-queue-heading span,
+.vc-avatar-scheduler-row p,
+.vc-avatar-scheduler-footer p,
+.vc-avatar-calendar-legend {
+    color: var(--avatar-muted);
+    font-size: 12px;
+}
+
+.vc-avatar-scheduler-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    overflow-x: auto;
+    margin: 8px 0 16px;
+    padding: 8px 12px;
+    min-height: 50px;
+    border: 1px solid var(--avatar-line);
+    border-radius: 12px;
+    background: var(--avatar-panel);
+}
+
+.vc-avatar-scheduler-row button {
+    position: relative;
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.vc-avatar-scheduler-row button:hover,
+.vc-avatar-scheduler-row button[aria-pressed="true"] {
+    border-color: var(--avatar-accent);
+    background: var(--avatar-tint);
+}
+
+.vc-avatar-scheduler-row img,
+.vc-avatar-scheduler-selected {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.vc-avatar-scheduler-selected {
+    width: min(100%, 152px);
+    margin: 12px auto;
+}
+
+.vc-avatar-scheduler-row span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--status-danger);
+    color: white;
+}
+
+.vc-avatar-scheduler form,
+.vc-avatar-scheduler-panel,
+.vc-avatar-scheduler-crop,
+.vc-avatar-scheduler-upload {
+    display: grid;
+    gap: 12px;
+}
+
+.vc-avatar-scheduler-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+    align-items: stretch;
+    gap: 12px;
+}
+
+.vc-avatar-scheduler-panel {
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--avatar-line);
+    border-radius: 12px;
+    background: var(--avatar-panel);
+}
+
+.vc-avatar-scheduler-upload {
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed var(--avatar-line);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.vc-avatar-scheduler input {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--text-normal);
+    accent-color: var(--avatar-accent);
+}
+
+.vc-avatar-scheduler input::file-selector-button,
+.vc-avatar-calendar-nav button {
+    border: 1px solid var(--avatar-line);
+    border-radius: 6px;
+    padding: 5px 8px;
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+    cursor: pointer;
+}
+
+.vc-avatar-scheduler input::file-selector-button {
+    margin-inline-end: 8px;
+}
+
+.vc-avatar-scheduler-preview {
+    position: relative;
+    width: min(100%, 184px);
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--background-secondary-alt);
+}
+
+.vc-avatar-scheduler-preview::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 65%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 100px rgb(0 0 0 / 58%);
+    pointer-events: none;
+    content: "";
+}
+
+.vc-avatar-scheduler-preview canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: grab;
+    touch-action: none;
+}
+
+.vc-avatar-scheduler-preview canvas:active {
+    cursor: grabbing;
+}
+
+.vc-avatar-scheduler-crop label,
+.vc-avatar-scheduler-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.vc-avatar-scheduler-crop input {
+    width: 75%;
+}
+
+.vc-avatar-calendar {
+    display: grid;
+    gap: 8px;
+}
+
+.vc-avatar-calendar-header strong {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.vc-avatar-calendar-nav {
+    display: flex;
+    gap: 6px;
+}
+
+.vc-avatar-calendar-nav button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.vc-avatar-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    text-align: center;
+}
+
+.vc-avatar-calendar-weekday {
+    padding: 3px 0;
+    color: var(--avatar-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vc-avatar-calendar-grid button {
+    position: relative;
+    display: grid;
+    min-height: 31px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-normal);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.vc-avatar-calendar-grid button:disabled {
+    color: var(--avatar-muted);
+    cursor: default;
+}
+
+.vc-avatar-calendar-grid button[aria-current="date"] {
+    border-color: var(--avatar-line);
+}
+
+.vc-avatar-calendar-grid button[data-queued="true"] {
+    padding-bottom: 4px;
+    background: var(--avatar-tint);
+    font-weight: 650;
+}
+
+.vc-avatar-calendar-grid button[data-queued="true"]::after,
+.vc-avatar-calendar-legend span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--avatar-accent);
+    content: "";
+}
+
+.vc-avatar-calendar-grid button[data-queued="true"]::after {
+    position: absolute;
+    bottom: 3px;
+    left: calc(50% - 2.5px);
+}
+
+.vc-avatar-calendar-grid button:hover:enabled,
+.vc-avatar-calendar-nav button:hover {
+    background: var(--background-modifier-hover);
+}
+
+.vc-avatar-calendar-grid button[aria-pressed="true"] {
+    border-color: var(--avatar-accent);
+    box-shadow: inset 0 0 0 1px var(--avatar-accent);
+}
+
+.vc-avatar-scheduler :is(button, input, canvas):focus-visible {
+    outline: 2px solid var(--avatar-accent);
+    outline-offset: 1px;
+}
+
+.vc-avatar-calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vc-avatar-scheduler-time {
+    padding-top: 10px;
+    border-top: 1px solid var(--avatar-line);
+}
+
+.vc-avatar-scheduler-time input {
+    box-sizing: border-box;
+    border: 1px solid var(--avatar-line);
+    border-radius: 6px;
+    padding: 6px 7px;
+    background: var(--input-background);
+}
+
+.theme-dark .vc-avatar-scheduler-time input {
+    color-scheme: dark;
+}
+
+.vc-avatar-scheduler-footer,
+.vc-avatar-scheduler-actions {
+    flex-wrap: wrap;
+}
+
+.vc-avatar-scheduler-actions {
+    display: flex;
+    gap: 8px;
+    margin-inline-start: auto;
+}
+
+.vc-avatar-scheduler-error {
+    color: var(--text-danger);
+}
+
+@media (max-width: 640px) {
+    .vc-avatar-scheduler-panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
